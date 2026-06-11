@@ -1,0 +1,2929 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>KI ÓTICA | Sua visão, nosso cuidado</title>
+<meta name="description" content="KI ÓTICA - Ótica especializada em óculos de grau, óculos de sol, lentes de contato e cuidados visuais em Pinhais, PR.">
+
+<style>
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --azul: #003B73;
+  --azul-claro: #0A5DA6;
+  --azul-vidro: rgba(0, 59, 115, 0.55);
+  --amarelo: #FFD600;
+  --amarelo-soft: #FFE566;
+  --branco: #FFFFFF;
+  --off-white: #F7F9FC;
+  --cinza: #6B7785;
+  --cinza-claro: #E4E9F0;
+  --preto-suave: #0B1623;
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Poppins', 'Segoe UI', sans-serif;
+
+  --shadow-soft: 0 10px 40px rgba(0, 59, 115, 0.10);
+  --shadow-strong: 0 20px 60px rgba(0, 59, 115, 0.18);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+
+  --transition: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--preto-suave);
+  background: var(--off-white);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+::selection {
+  background: var(--amarelo);
+  color: var(--azul);
+}
+
+/* Acessibilidade: foco visível */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-pad {
+  padding: 110px 0;
+}
+
+@media (max-width: 768px) {
+  .section-pad { padding: 72px 0; }
+}
+
+/* Eyebrow / Label */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--azul-claro);
+  margin-bottom: 18px;
+}
+
+.eyebrow::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--amarelo), transparent);
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  color: var(--azul);
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--azul-claro);
+  position: relative;
+  white-space: nowrap;
+}
+
+.section-title em::after {
+  content: '';
+  position: absolute;
+  bottom: 0.06em;
+  left: -0.06em;
+  right: -0.06em;
+  height: 0.32em;
+  background: var(--amarelo);
+  opacity: 0.45;
+  z-index: -1;
+  border-radius: 4px;
+}
+
+.section-sub {
+  font-size: 1.05rem;
+  color: var(--cinza);
+  max-width: 560px;
+  margin-top: 18px;
+}
+
+.section-head {
+  text-align: center;
+  margin: 0 auto 64px;
+  max-width: 700px;
+}
+
+.section-head .section-sub {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ============================================
+   BOTÕES
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 17px 36px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 0.96rem;
+  letter-spacing: 0.01em;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary {
+  background: var(--amarelo);
+  color: var(--azul);
+  box-shadow: 0 8px 24px rgba(255, 214, 0, 0.35), 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.55), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+}
+
+.btn-primary:hover::before {
+  left: 130%;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 34px rgba(255, 214, 0, 0.45), 0 4px 14px rgba(0,0,0,0.1);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--branco);
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: var(--branco);
+  transform: translateY(-3px);
+}
+
+.btn-outline-blue {
+  background: transparent;
+  color: var(--azul);
+  border: 1.5px solid var(--azul);
+}
+
+.btn-outline-blue:hover {
+  background: var(--azul);
+  color: var(--branco);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-sm {
+  padding: 13px 26px;
+  font-size: 0.88rem;
+}
+
+/* ============================================
+   HEADER / NAV
+   ============================================ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 22px 0;
+  transition: var(--transition);
+}
+
+.navbar.scrolled {
+  padding: 14px 0;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 4px 30px rgba(0, 59, 115, 0.08);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  color: var(--branco);
+  transition: color var(--transition);
+}
+
+.navbar.scrolled .logo {
+  color: var(--azul);
+}
+
+.logo-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--amarelo), var(--amarelo-soft));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(255, 214, 0, 0.4);
+  flex-shrink: 0;
+}
+
+.logo-mark svg {
+  width: 26px;
+  height: 26px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+.nav-links a {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--branco);
+  position: relative;
+  padding: 4px 0;
+  transition: color var(--transition);
+}
+
+.navbar.scrolled .nav-links a {
+  color: var(--azul);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--amarelo);
+  transition: width var(--transition);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-cta .btn {
+  padding: 13px 28px;
+  font-size: 0.88rem;
+}
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  width: 30px;
+  z-index: 1100;
+}
+
+.nav-toggle span {
+  display: block;
+  height: 2.5px;
+  width: 100%;
+  background: var(--branco);
+  border-radius: 4px;
+  transition: var(--transition);
+}
+
+.navbar.scrolled .nav-toggle span {
+  background: var(--azul);
+}
+
+.nav-toggle.active span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+.nav-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+.nav-toggle.active span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+.nav-toggle.active span {
+  background: var(--azul) !important;
+}
+
+@media (max-width: 960px) {
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: min(78vw, 340px);
+    background: var(--azul);
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 0 50px;
+    gap: 30px;
+    transform: translateX(100%);
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 1050;
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+    box-shadow: -20px 0 60px rgba(0,0,0,0.25);
+  }
+
+  .nav-links a {
+    color: var(--branco) !important;
+    font-size: 1.25rem;
+  }
+
+  .nav-cta {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: flex;
+  }
+}
+
+/* ============================================
+   HERO
+   ============================================ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--azul);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.08);
+  will-change: transform;
+}
+
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 25, 51, 0.55) 0%, rgba(0, 33, 71, 0.78) 55%, rgba(0, 23, 51, 0.96) 100%),
+    linear-gradient(100deg, rgba(0, 59, 115, 0.55) 0%, rgba(0, 20, 46, 0.35) 60%);
+}
+
+/* Partículas */
+.particles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--amarelo);
+  opacity: 0.55;
+  filter: blur(0.5px);
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0) scale(1);
+    opacity: 0;
+  }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.45; }
+  100% {
+    transform: translateY(-110vh) translateX(var(--drift, 40px)) scale(0.4);
+    opacity: 0;
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 40px;
+  padding-top: 90px;
+}
+
+.hero-text .eyebrow {
+  color: var(--amarelo);
+}
+
+.hero-text .eyebrow::before {
+  background: linear-gradient(90deg, var(--branco), transparent);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 6.4vw, 5.2rem);
+  line-height: 1.08;
+  color: var(--branco);
+  letter-spacing: -0.015em;
+}
+
+.hero-title .line {
+  display: block;
+  overflow: hidden;
+}
+
+.hero-title .line span {
+  display: inline-block;
+  transform: translateY(115%);
+  animation: lineUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-title .line:nth-child(1) span { animation-delay: 0.15s; }
+.hero-title .line:nth-child(2) span { animation-delay: 0.32s; }
+
+.hero-title em {
+  font-style: italic;
+  color: var(--amarelo);
+  position: relative;
+}
+
+@keyframes lineUp {
+  to { transform: translateY(0); }
+}
+
+.hero-sub {
+  margin-top: 26px;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 520px;
+  font-weight: 300;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 0.65s;
+}
+
+.hero-actions {
+  margin-top: 42px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 0.85s;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-stats {
+  margin-top: 56px;
+  display: flex;
+  gap: 48px;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 1.05s;
+}
+
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 700;
+  color: var(--amarelo);
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+.hero-stat-label {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.7);
+  margin-top: 4px;
+  letter-spacing: 0.03em;
+}
+
+/* SVG visual hero */
+.hero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  animation: fadeIn 1.2s ease forwards;
+  animation-delay: 0.5s;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
+}
+
+.hero-glass-card {
+  position: relative;
+  width: min(420px, 90%);
+  aspect-ratio: 1 / 1.05;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 32px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  animation: floatCard 6s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(1deg); }
+}
+
+.hero-glass-card svg {
+  width: 100%;
+  height: 100%;
+}
+
+.glow-dot {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(50px);
+  opacity: 0.55;
+  z-index: -1;
+}
+
+.glow-dot.yellow {
+  width: 280px;
+  height: 280px;
+  background: var(--amarelo);
+  top: -60px;
+  right: -40px;
+}
+
+.glow-dot.blue {
+  width: 320px;
+  height: 320px;
+  background: var(--azul-claro);
+  bottom: -80px;
+  left: -60px;
+}
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255,255,255,0.7);
+  font-size: 0.74rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+  animation-delay: 1.3s;
+}
+
+.scroll-indicator .dot-track {
+  width: 1.5px;
+  height: 46px;
+  background: rgba(255,255,255,0.25);
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.scroll-indicator .dot-track::after {
+  content: '';
+  position: absolute;
+  top: -40%;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: var(--amarelo);
+  animation: scrollDown 2s ease-in-out infinite;
+}
+
+@keyframes scrollDown {
+  0% { top: -40%; }
+  60% { top: 100%; }
+  100% { top: 100%; }
+}
+
+@media (max-width: 1020px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding-top: 120px;
+  }
+  .hero-sub { margin-left: auto; margin-right: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-stats { justify-content: center; gap: 36px; }
+  .hero-visual { order: -1; margin-bottom: 10px; }
+  .hero-glass-card { width: min(320px, 80%); }
+  .eyebrow { justify-content: center; }
+  .eyebrow::before { display: none; }
+}
+
+@media (max-width: 480px) {
+  .hero-stats { gap: 24px; flex-wrap: wrap; }
+  .hero-actions { flex-direction: column; width: 100%; }
+  .hero-actions .btn { width: 100%; }
+}
+
+/* ============================================
+   SOBRE
+   ============================================ */
+.about {
+  background: var(--branco);
+  position: relative;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.4fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.about-visual {
+  position: relative;
+}
+
+.about-img-wrap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-strong);
+  aspect-ratio: 4/5;
+}
+
+.about-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-img-wrap:hover img {
+  transform: scale(1.06);
+}
+
+.about-badge {
+  position: absolute;
+  bottom: -28px;
+  right: -28px;
+  background: var(--amarelo);
+  color: var(--azul);
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+  box-shadow: 0 16px 40px rgba(255, 214, 0, 0.4);
+  text-align: center;
+  font-family: var(--font-display);
+}
+
+.about-badge .num {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.about-badge .lbl {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-top: 6px;
+  letter-spacing: 0.03em;
+}
+
+.about-text .section-title {
+  margin-bottom: 22px;
+}
+
+.about-lead {
+  font-size: 1.08rem;
+  color: var(--cinza);
+  max-width: 540px;
+  margin-bottom: 44px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.feature-card {
+  background: var(--off-white);
+  border: 1px solid var(--cinza-claro);
+  border-radius: var(--radius-md);
+  padding: 30px 26px;
+  transition: var(--transition);
+  opacity: 0;
+  transform: translateY(36px);
+}
+
+.feature-card.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  border-color: transparent;
+  box-shadow: var(--shadow-strong);
+  background: var(--branco);
+}
+
+.feature-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--azul) 0%, var(--azul-claro) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 24px rgba(0, 59, 115, 0.25);
+  transition: var(--transition);
+}
+
+.feature-card:hover .feature-icon {
+  background: linear-gradient(135deg, var(--amarelo) 0%, var(--amarelo-soft) 100%);
+  box-shadow: 0 10px 24px rgba(255, 214, 0, 0.4);
+  transform: rotate(-6deg) scale(1.05);
+}
+
+.feature-icon svg {
+  width: 26px;
+  height: 26px;
+  stroke: var(--branco);
+  transition: var(--transition);
+}
+
+.feature-card:hover .feature-icon svg {
+  stroke: var(--azul);
+}
+
+.feature-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--azul);
+  margin-bottom: 10px;
+}
+
+.feature-card p {
+  font-size: 0.9rem;
+  color: var(--cinza);
+}
+
+@media (max-width: 980px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 90px;
+  }
+  .about-visual { max-width: 460px; margin: 0 auto; width: 100%; }
+}
+
+@media (max-width: 560px) {
+  .feature-grid { grid-template-columns: 1fr; }
+  .about-badge { right: 14px; bottom: -22px; padding: 18px 22px; }
+  .about-badge .num { font-size: 1.7rem; }
+}
+
+/* ============================================
+   SERVIÇOS
+   ============================================ */
+.services {
+  background: var(--off-white);
+  position: relative;
+  overflow: hidden;
+}
+
+.services::before {
+  content: '';
+  position: absolute;
+  top: -200px;
+  right: -200px;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255, 214, 0, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  position: relative;
+  z-index: 1;
+}
+
+.service-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--branco);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.6s ease;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.service-card.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.service-card .card-inner {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card:hover .card-inner {
+  transform: rotateX(4deg) rotateY(-4deg) scale(1.015);
+}
+
+.service-card:hover {
+  box-shadow: 0 24px 60px rgba(0, 59, 115, 0.22);
+}
+
+.service-img {
+  position: relative;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+}
+
+.service-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.service-card:hover .service-img img {
+  transform: scale(1.1);
+}
+
+.service-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0, 25, 51, 0.78) 100%);
+}
+
+.service-icon-float {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  z-index: 2;
+}
+
+.service-content {
+  padding: 26px 28px 30px;
+  position: relative;
+}
+
+.service-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--amarelo), var(--azul-claro));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s ease;
+}
+
+.service-card:hover .service-content::before {
+  transform: scaleX(1);
+}
+
+.service-content h3 {
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--azul);
+  margin-bottom: 10px;
+}
+
+.service-content p {
+  font-size: 0.92rem;
+  color: var(--cinza);
+  margin-bottom: 18px;
+}
+
+.service-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--azul-claro);
+  transition: gap var(--transition);
+}
+
+.service-link svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--transition);
+}
+
+.service-card:hover .service-link {
+  gap: 14px;
+  color: var(--amarelo);
+}
+
+.service-card:hover .service-link svg {
+  transform: translateX(4px);
+}
+
+/* Card destacado neon */
+.service-card.featured .card-inner {
+  position: relative;
+}
+
+.service-card.featured::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  padding: 2px;
+  background: linear-gradient(135deg, var(--amarelo), var(--azul-claro), var(--amarelo));
+  background-size: 200% 200%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  animation: gradientShift 4s ease infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.service-card.featured:hover::after {
+  opacity: 1;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@media (max-width: 980px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 620px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card { max-width: 460px; margin: 0 auto; width: 100%; }
+}
+
+/* ============================================
+   GALERIA
+   ============================================ */
+.gallery {
+  background: var(--azul);
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery::before,
+.gallery::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.25;
+}
+
+.gallery::before {
+  width: 500px;
+  height: 500px;
+  background: var(--amarelo);
+  top: -150px;
+  left: -150px;
+}
+
+.gallery::after {
+  width: 400px;
+  height: 400px;
+  background: var(--azul-claro);
+  bottom: -100px;
+  right: -100px;
+}
+
+.gallery .section-head .section-title,
+.gallery .section-head .eyebrow {
+  color: var(--branco);
+}
+
+.gallery .section-head .section-title em {
+  color: var(--amarelo);
+}
+
+.gallery .section-head .section-title em::after {
+  background: var(--amarelo);
+  opacity: 0.28;
+}
+
+.gallery .section-head .eyebrow::before {
+  background: linear-gradient(90deg, var(--branco), transparent);
+}
+
+.gallery .section-sub {
+  color: rgba(255,255,255,0.75);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.gallery-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 200px;
+  gap: 18px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(40px) scale(0.96);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-item.in-view {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.14);
+  filter: brightness(1.08);
+}
+
+.gallery-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(0,15,35,0.85) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+}
+
+.gallery-tag {
+  position: absolute;
+  bottom: 16px;
+  left: 18px;
+  color: var(--branco);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: var(--transition);
+  z-index: 1;
+}
+
+.gallery-item:hover .gallery-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-item.tall { grid-row: span 2; }
+.gallery-item.wide { grid-column: span 2; }
+
+@media (max-width: 980px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 180px;
+  }
+  .gallery-item.wide { grid-column: span 2; }
+}
+
+@media (max-width: 560px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 220px;
+  }
+  .gallery-item.wide,
+  .gallery-item.tall { grid-column: span 1; grid-row: span 1; }
+}
+
+/* ============================================
+   AVALIAÇÕES
+   ============================================ */
+.reviews {
+  background: var(--branco);
+  overflow: hidden;
+}
+
+.reviews-track-wrap {
+  position: relative;
+  margin-top: 20px;
+}
+
+.reviews-track-wrap::before,
+.reviews-track-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.reviews-track-wrap::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--branco), transparent);
+}
+
+.reviews-track-wrap::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--branco), transparent);
+}
+
+.reviews-track {
+  display: flex;
+  gap: 26px;
+  width: max-content;
+  animation: scrollReviews 42s linear infinite;
+}
+
+.reviews-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scrollReviews {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.review-card {
+  width: 360px;
+  flex-shrink: 0;
+  background: var(--off-white);
+  border: 1px solid var(--cinza-claro);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  transition: var(--transition);
+}
+
+.review-card:hover {
+  box-shadow: var(--shadow-strong);
+  border-color: transparent;
+  transform: translateY(-6px);
+}
+
+.review-stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+
+.review-stars svg {
+  width: 19px;
+  height: 19px;
+  fill: var(--amarelo);
+}
+
+.review-text {
+  font-size: 0.96rem;
+  color: var(--preto-suave);
+  margin-bottom: 24px;
+  min-height: 75px;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.review-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--branco);
+  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.review-name {
+  font-weight: 600;
+  font-size: 0.94rem;
+  color: var(--azul);
+}
+
+.review-meta {
+  font-size: 0.78rem;
+  color: var(--cinza);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.review-meta svg {
+  width: 13px;
+  height: 13px;
+}
+
+.reviews-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.reviews-score {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.reviews-score-num {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 800;
+  color: var(--azul);
+  line-height: 1;
+}
+
+.reviews-score-info .review-stars { margin-bottom: 4px; }
+
+.reviews-score-info p {
+  font-size: 0.85rem;
+  color: var(--cinza);
+}
+
+/* ============================================
+   LOCALIZAÇÃO
+   ============================================ */
+.location {
+  background: var(--off-white);
+}
+
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 50px;
+  align-items: stretch;
+}
+
+.location-info {
+  background: var(--azul);
+  border-radius: var(--radius-lg);
+  padding: 48px 42px;
+  color: var(--branco);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.location-info::before {
+  content: '';
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,214,0,0.18), transparent 70%);
+  top: -100px;
+  right: -100px;
+}
+
+.location-info .eyebrow {
+  color: var(--amarelo);
+}
+
+.location-info .eyebrow::before {
+  background: linear-gradient(90deg, var(--branco), transparent);
+}
+
+.location-info h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 700;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.location-detail {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 26px;
+  position: relative;
+}
+
+.location-detail:last-of-type { margin-bottom: 36px; }
+
+.location-detail-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  backdrop-filter: blur(8px);
+}
+
+.location-detail-icon svg {
+  width: 21px;
+  height: 21px;
+  stroke: var(--amarelo);
+}
+
+.location-detail h4 {
+  font-size: 0.94rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.location-detail p {
+  font-size: 0.86rem;
+  color: rgba(255,255,255,0.72);
+  line-height: 1.6;
+}
+
+.location-map-wrap {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-strong);
+  position: relative;
+  min-height: 420px;
+}
+
+.location-map-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  position: absolute;
+  inset: 0;
+  filter: grayscale(0.15) contrast(1.05);
+}
+
+@media (max-width: 980px) {
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+  .location-map-wrap { min-height: 340px; }
+  .location-info { padding: 40px 30px; }
+}
+
+/* ============================================
+   INSTAGRAM
+   ============================================ */
+.instagram {
+  background: var(--branco);
+  position: relative;
+}
+
+.insta-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-bottom: 50px;
+}
+
+.insta-head-text .eyebrow { margin-bottom: 14px; }
+
+.insta-head-text h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+  font-weight: 700;
+  color: var(--azul);
+}
+
+.insta-head-text h2 em {
+  font-style: italic;
+  background: linear-gradient(120deg, #C13584, #E1306C, #F77737, var(--amarelo));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.insta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.insta-card {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+.insta-card.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.insta-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.insta-card:hover img {
+  transform: scale(1.12) rotate(1deg);
+}
+
+.insta-card:hover {
+  box-shadow: var(--shadow-strong);
+}
+
+.insta-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(193,53,132,0.0) 0%, rgba(0,59,115,0.0) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.insta-card:hover .insta-overlay {
+  opacity: 1;
+  background: linear-gradient(135deg, rgba(193,53,132,0.55) 0%, rgba(0,59,115,0.55) 100%);
+}
+
+.insta-overlay svg {
+  width: 36px;
+  height: 36px;
+  stroke: var(--branco);
+  transform: scale(0.6);
+  transition: transform var(--transition);
+}
+
+.insta-card:hover .insta-overlay svg {
+  transform: scale(1);
+}
+
+@media (max-width: 980px) {
+  .insta-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .insta-head { flex-direction: column; align-items: flex-start; }
+}
+
+/* ============================================
+   CTA FINAL
+   ============================================ */
+.cta-final {
+  background: linear-gradient(135deg, var(--azul) 0%, #00264D 100%);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.cta-final::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,214,0,0.18), transparent 45%),
+    radial-gradient(circle at 80% 70%, rgba(10,93,166,0.4), transparent 50%);
+}
+
+.cta-final-content {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.cta-final .eyebrow {
+  color: var(--amarelo);
+  justify-content: center;
+}
+
+.cta-final .eyebrow::before {
+  background: linear-gradient(90deg, var(--branco), transparent);
+}
+
+.cta-final h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 800;
+  color: var(--branco);
+  line-height: 1.18;
+  margin-bottom: 20px;
+}
+
+.cta-final h2 em {
+  font-style: italic;
+  color: var(--amarelo);
+}
+
+.cta-final p {
+  color: rgba(255,255,255,0.78);
+  font-size: 1.05rem;
+  margin-bottom: 38px;
+}
+
+.cta-final-actions {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  background: #00192E;
+  color: rgba(255,255,255,0.65);
+  padding: 80px 0 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: 50px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.footer-brand .logo {
+  color: var(--branco);
+  margin-bottom: 18px;
+}
+
+.footer-brand p {
+  font-size: 0.92rem;
+  max-width: 280px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-social {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.footer-social svg {
+  width: 19px;
+  height: 19px;
+  stroke: var(--branco);
+}
+
+.footer-social:hover {
+  background: var(--amarelo);
+  border-color: var(--amarelo);
+  transform: translateY(-4px);
+}
+
+.footer-social:hover svg {
+  stroke: var(--azul);
+}
+
+.footer-col h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--branco);
+  margin-bottom: 24px;
+  letter-spacing: 0.02em;
+}
+
+.footer-col ul li {
+  margin-bottom: 14px;
+}
+
+.footer-col ul li a {
+  font-size: 0.9rem;
+  transition: color var(--transition), padding-left var(--transition);
+  display: inline-block;
+}
+
+.footer-col ul li a:hover {
+  color: var(--amarelo);
+  padding-left: 4px;
+}
+
+.footer-hours-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  gap: 16px;
+}
+
+.footer-hours-row span:first-child {
+  color: rgba(255,255,255,0.85);
+  font-weight: 500;
+}
+
+.footer-contact-item {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 0.9rem;
+  align-items: flex-start;
+}
+
+.footer-contact-item svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--amarelo);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.footer-bottom {
+  padding: 28px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.82rem;
+}
+
+.footer-bottom a:hover { color: var(--amarelo); }
+
+@media (max-width: 980px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 44px;
+  }
+  .footer-brand { grid-column: span 2; }
+}
+
+@media (max-width: 560px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-brand { grid-column: span 1; }
+  .footer-bottom { justify-content: center; text-align: center; }
+}
+
+/* ============================================
+   WHATSAPP FLUTUANTE
+   ============================================ */
+.whatsapp-float {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.whatsapp-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(37, 211, 102, 0.45);
+  position: relative;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.whatsapp-btn::before,
+.whatsapp-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid #25D366;
+  animation: pulseRing 2.4s ease-out infinite;
+  opacity: 0;
+}
+
+.whatsapp-btn::after {
+  animation-delay: 1.2s;
+}
+
+@keyframes pulseRing {
+  0% { transform: scale(1); opacity: 0.65; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+.whatsapp-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 14px 38px rgba(37, 211, 102, 0.6);
+}
+
+.whatsapp-btn svg {
+  width: 32px;
+  height: 32px;
+  fill: var(--branco);
+  position: relative;
+  z-index: 1;
+}
+
+.whatsapp-tooltip {
+  background: var(--branco);
+  color: var(--azul);
+  padding: 10px 18px;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: var(--transition);
+  pointer-events: none;
+}
+
+.whatsapp-float:hover .whatsapp-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 600px) {
+  .whatsapp-float { bottom: 18px; right: 18px; }
+  .whatsapp-btn { width: 56px; height: 56px; }
+  .whatsapp-btn svg { width: 28px; height: 28px; }
+  .whatsapp-tooltip { display: none; }
+}
+
+/* ============================================
+   SCROLL REVEAL GENÉRICO
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .hero-title .line span { transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================
+     NAVBAR
+     ============================================ -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="#topo" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="6.5" cy="12" rx="4.5" ry="4" stroke="#003B73" stroke-width="2"/>
+          <ellipse cx="17.5" cy="12" rx="4.5" ry="4" stroke="#003B73" stroke-width="2"/>
+          <path d="M11 12h2" stroke="#003B73" stroke-width="2" stroke-linecap="round"/>
+          <path d="M2 12c0-1 .5-2 2-2" stroke="#003B73" stroke-width="2" stroke-linecap="round"/>
+          <path d="M22 12c0-1-.5-2-2-2" stroke="#003B73" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </span>
+      KI ÓTICA
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#sobre" class="nav-link-item">Sobre</a>
+      <a href="#servicos" class="nav-link-item">Serviços</a>
+      <a href="#galeria" class="nav-link-item">Galeria</a>
+      <a href="#avaliacoes" class="nav-link-item">Avaliações</a>
+      <a href="#localizacao" class="nav-link-item">Localização</a>
+    </nav>
+
+    <div class="nav-cta">
+      <a href="https://wa.me/5541999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20atendimento%20na%20KI%20%C3%93TICA." target="_blank" rel="noopener" class="btn btn-primary">
+        Agendar atendimento
+      </a>
+    </div>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============================================
+     HERO
+     ============================================ -->
+<section class="hero" id="topo">
+  <div class="hero-bg" id="heroBg">
+    <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?q=80&w=1920&auto=format&fit=crop" alt="Interior moderno de ótica com araras de óculos iluminadas">
+  </div>
+
+  <div class="particles" id="particles"></div>
+
+  <div class="container hero-content">
+    <div class="hero-text">
+      <p class="eyebrow">Ótica especializada · Pinhais, PR</p>
+
+      <h1 class="hero-title">
+        <span class="line"><span>Enxergue o mundo</span></span>
+        <span class="line"><span>com <em>novos olhos</em></span></span>
+      </h1>
+
+      <p class="hero-sub">
+        Óculos, lentes e atendimento especializado para cuidar da sua visão com elegância, precisão e conforto.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://wa.me/5541999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20atendimento%20na%20KI%20%C3%93TICA." target="_blank" rel="noopener" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.07-1.33A9.93 9.93 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.43-4.39-1.18l-.31-.18-3.2.84.85-3.12-.2-.32A7.93 7.93 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.36-5.96c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.4-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+          Agendar atendimento
+        </a>
+        <a href="#sobre" class="btn btn-ghost">
+          Conheça nossa loja
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num"><span class="counter" data-target="15">0</span>+</div>
+          <div class="hero-stat-label">Anos de experiência</div>
+        </div>
+        <div>
+          <div class="hero-stat-num"><span class="counter" data-target="8000">0</span>+</div>
+          <div class="hero-stat-label">Clientes satisfeitos</div>
+        </div>
+        <div>
+          <div class="hero-stat-num"><span class="counter" data-target="200">0</span>+</div>
+          <div class="hero-stat-label">Modelos de armação</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="glow-dot yellow"></div>
+      <div class="glow-dot blue"></div>
+      <div class="hero-glass-card">
+        <!-- SVG animado de óculos -->
+        <svg viewBox="0 0 400 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="lensGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFD600" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#0A5DA6" stop-opacity="0.35"/>
+            </linearGradient>
+          </defs>
+
+          <!-- ponte -->
+          <path d="M178 110 Q200 92 222 110" stroke="#FFD600" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+          <!-- haste esquerda -->
+          <path d="M55 100 L15 75" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+          <!-- haste direita -->
+          <path d="M345 100 L385 75" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.6"/>
+
+          <!-- lente esquerda -->
+          <circle cx="115" cy="110" r="62" stroke="#FFFFFF" stroke-width="6" fill="url(#lensGrad)"/>
+          <!-- lente direita -->
+          <circle cx="285" cy="110" r="62" stroke="#FFFFFF" stroke-width="6" fill="url(#lensGrad)"/>
+
+          <!-- brilho lente esquerda -->
+          <g class="lens-shine">
+            <path d="M85 75 A45 45 0 0 1 145 80" stroke="#FFD600" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.85"/>
+          </g>
+          <!-- brilho lente direita -->
+          <g class="lens-shine" style="animation-delay:0.6s">
+            <path d="M255 75 A45 45 0 0 1 315 80" stroke="#FFD600" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.85"/>
+          </g>
+
+          <!-- pulso central (lente "ativa") -->
+          <circle cx="200" cy="110" r="3" fill="#FFD600">
+            <animate attributeName="r" values="3;7;3" dur="3s" repeatCount="indefinite"/>
+            <animate attributeName="opacity" values="1;0.2;1" dur="3s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <a href="#sobre" class="scroll-indicator" aria-label="Rolar para baixo">
+    Role para baixo
+    <span class="dot-track"></span>
+  </a>
+</section>
+
+<!-- ============================================
+     SOBRE
+     ============================================ -->
+<section class="about section-pad" id="sobre">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-img-wrap">
+          <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?q=80&w=1000&auto=format&fit=crop" alt="Cliente experimentando óculos com ajuda de profissional especializado">
+        </div>
+        <div class="about-badge">
+          <div class="num">15+</div>
+          <div class="lbl">Anos cuidando<br>da sua visão</div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <p class="eyebrow reveal">Sobre a KI ÓTICA</p>
+        <h2 class="section-title reveal">Mais que uma ótica,<br>uma <em>experiência</em><br>para sua visão</h2>
+        <p class="about-lead reveal">
+          Unimos tecnologia, design e atendimento humano para oferecer muito mais do que óculos: oferecemos clareza, conforto e confiança no seu dia a dia.
+        </p>
+
+        <div class="feature-grid">
+          <div class="feature-card reveal">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <h3>Atendimento personalizado</h3>
+            <p>Consultoria individual para encontrar a armação e a correção ideais para você.</p>
+          </div>
+
+          <div class="feature-card reveal reveal-delay-1">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 005 16.18a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 008.18 5a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09c0 .68.39 1.3 1 1.51.66.27 1.42.13 1.92-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82c.21.61.83 1 1.51 1H21a2 2 0 010 4h-.09c-.68 0-1.3.39-1.51 1z"/></svg>
+            </div>
+            <h3>Tecnologia de ponta</h3>
+            <p>Equipamentos modernos para medições precisas e diagnósticos confiáveis.</p>
+          </div>
+
+          <div class="feature-card reveal reveal-delay-2">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h3>Qualidade garantida</h3>
+            <p>Lentes e armações de marcas selecionadas, com garantia em todos os produtos.</p>
+          </div>
+
+          <div class="feature-card reveal reveal-delay-3">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </div>
+            <h3>Confiança de sempre</h3>
+            <p>Mais de uma década construindo relações duradouras com nossos clientes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     SERVIÇOS
+     ============================================ -->
+<section class="services section-pad" id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="justify-content:center;">Produtos e serviços</p>
+      <h2 class="section-title">Tudo o que sua visão <em>merece</em></h2>
+      <p class="section-sub">Da escolha da armação ao ajuste perfeito, cuidamos de cada detalhe com excelência.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card featured">
+        <div class="card-inner">
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?q=80&w=900&auto=format&fit=crop" alt="Armações de óculos de grau elegantes em vitrine">
+            <span class="service-icon-float">👓</span>
+          </div>
+          <div class="service-content">
+            <h3>Óculos de grau</h3>
+            <p>Armações modernas e clássicas, com lentes de alta precisão para todos os estilos.</p>
+            <a href="https://wa.me/5541999999999?text=Quero%20saber%20mais%20sobre%20%C3%93culos%20de%20grau" target="_blank" rel="noopener" class="service-link">
+              Saiba mais
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="card-inner">
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?q=80&w=900&auto=format&fit=crop" alt="Óculos de sol modernos sobre superfície elegante">
+            <span class="service-icon-float">🕶</span>
+          </div>
+          <div class="service-content">
+            <h3>Óculos de sol</h3>
+            <p>Proteção UV e estilo em modelos das marcas mais desejadas do mercado.</p>
+            <a href="https://wa.me/5541999999999?text=Quero%20saber%20mais%20sobre%20%C3%93culos%20de%20sol" target="_blank" rel="noopener" class="service-link">
+              Saiba mais
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="card-inner">
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1587400416320-39e7e1b8eaae?q=80&w=900&auto=format&fit=crop" alt="Close de lente de contato sobre o dedo">
+            <span class="service-icon-float">🔍</span>
+          </div>
+          <div class="service-content">
+            <h3>Lentes de contato</h3>
+            <p>Adaptação personalizada e acompanhamento para máximo conforto no uso diário.</p>
+            <a href="https://wa.me/5541999999999?text=Quero%20saber%20mais%20sobre%20Lentes%20de%20contato" target="_blank" rel="noopener" class="service-link">
+              Saiba mais
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="card-inner">
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?q=80&w=900&auto=format&fit=crop&sat=-30" alt="Técnico realizando ajuste de armação de óculos">
+            <span class="service-icon-float">🔧</span>
+          </div>
+          <div class="service-content">
+            <h3>Ajustes e manutenção</h3>
+            <p>Regulagem de hastes, troca de plaquetas e pequenos reparos sem custo extra.</p>
+            <a href="https://wa.me/5541999999999?text=Quero%20saber%20mais%20sobre%20Ajustes%20e%20manuten%C3%A7%C3%A3o" target="_blank" rel="noopener" class="service-link">
+              Saiba mais
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="card-inner">
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1577744486770-020ab432da65?q=80&w=900&auto=format&fit=crop" alt="Conjunto de óculos organizados sobre balcão de loja">
+            <span class="service-icon-float">✨</span>
+          </div>
+          <div class="service-content">
+            <h3>Limpeza profissional</h3>
+            <p>Higienização e polimento de lentes para garantir nitidez e durabilidade.</p>
+            <a href="https://wa.me/5541999999999?text=Quero%20saber%20mais%20sobre%20Limpeza%20profissional" target="_blank" rel="noopener" class="service-link">
+              Saiba mais
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="card-inner">
+          <div class="service-img">
+            <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=900&auto=format&fit=crop" alt="Mulher sorrindo experimentando óculos novos">
+            <span class="service-icon-float">💎</span>
+          </div>
+          <div class="service-content">
+            <h3>Consultoria de estilo</h3>
+            <p>Indicação de modelos que valorizam o formato do seu rosto e personalidade.</p>
+            <a href="https://wa.me/5541999999999?text=Quero%20saber%20mais%20sobre%20Consultoria%20de%20estilo" target="_blank" rel="noopener" class="service-link">
+              Saiba mais
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     GALERIA
+     ============================================ -->
+<section class="gallery section-pad" id="galeria">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="justify-content:center;">Nosso espaço</p>
+      <h2 class="section-title">Um ambiente feito para <em>você</em></h2>
+      <p class="section-sub">Conheça um pouco do nosso espaço, das nossas armações e do atendimento que você vai receber.</p>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item wide tall">
+        <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?q=80&w=1200&auto=format&fit=crop" alt="Loja de ótica moderna com iluminação ambiente">
+        <span class="gallery-tag">Nosso ambiente</span>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?q=80&w=700&auto=format&fit=crop" alt="Atendimento especializado a cliente">
+        <span class="gallery-tag">Atendimento</span>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?q=80&w=700&auto=format&fit=crop" alt="Vitrine com armações de óculos">
+        <span class="gallery-tag">Coleção exclusiva</span>
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=700&auto=format&fit=crop" alt="Cliente escolhendo óculos com ajuda profissional">
+        <span class="gallery-tag">Escolhendo o modelo ideal</span>
+      </div>
+      <div class="gallery-item wide">
+        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?q=80&w=1200&auto=format&fit=crop" alt="Óculos de sol elegantes em destaque">
+        <span class="gallery-tag">Óculos de sol premium</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     AVALIAÇÕES
+     ============================================ -->
+<section class="reviews section-pad" id="avaliacoes">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="justify-content:center;">Depoimentos</p>
+      <h2 class="section-title">Clientes que confiam<br>na <em>KI ÓTICA</em></h2>
+
+      <div class="reviews-summary" style="margin-top:30px;">
+        <div class="reviews-score">
+          <div class="reviews-score-num">4.9</div>
+          <div class="reviews-score-info">
+            <div class="review-stars">
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+              <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+            </div>
+            <p>Baseado em avaliações no Google</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-track-wrap reveal">
+    <div class="reviews-track" id="reviewsTrack">
+      <!-- Conjunto 1 -->
+      <div class="review-card">
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+        </div>
+        <p class="review-text">"Atendimento excelente e muita qualidade. Fui muito bem orientada na escolha da armação e o resultado ficou perfeito."</p>
+        <div class="review-author">
+          <div class="review-avatar">M</div>
+          <div>
+            <div class="review-name">Mariana Souza</div>
+            <div class="review-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Pinhais, PR
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+        </div>
+        <p class="review-text">"Profissionais muito atenciosos. Fiz o exame de vista e já saí com os óculos prontos em poucos dias. Recomendo demais!"</p>
+        <div class="review-author">
+          <div class="review-avatar">R</div>
+          <div>
+            <div class="review-name">Ricardo Alves</div>
+            <div class="review-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Curitiba, PR
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+        </div>
+        <p class="review-text">"Loja linda, super organizada e com uma variedade enorme de modelos. O preço cabe no bolso e a qualidade é ótima."</p>
+        <div class="review-author">
+          <div class="review-avatar">F</div>
+          <div>
+            <div class="review-name">Fernanda Lima</div>
+            <div class="review-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Atuba, Pinhais
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+        </div>
+        <p class="review-text">"Resolvi um problema com a haste do meu óculos na hora, sem custo. Atendimento rápido, educado e muito competente."</p>
+        <div class="review-author">
+          <div class="review-avatar">J</div>
+          <div>
+            <div class="review-name">João Pedro Santos</div>
+            <div class="review-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Pinhais, PR
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+        </div>
+        <p class="review-text">"Adaptei minhas lentes de contato com a equipe da KI Ótica e nunca tive um acompanhamento tão cuidadoso."</p>
+        <div class="review-author">
+          <div class="review-avatar">C</div>
+          <div>
+            <div class="review-name">Camila Ribeiro</div>
+            <div class="review-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Curitiba, PR
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conjunto 2 (duplicado para loop) -->
+      <div class="review-card">
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+        </div>
+        <p class="review-text">"Atendimento excelente e muita qualidade. Fui muito bem orientada na escolha da armação e o resultado ficou perfeito."</p>
+        <div class="review-author">
+          <div class="review-avatar">M</div>
+          <div>
+            <div class="review-name">Mariana Souza</div>
+            <div class="review-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Pinhais, PR
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+        </div>
+        <p class="review-text">"Profissionais muito atenciosos. Fiz o exame de vista e já saí com os óculos prontos em poucos dias. Recomendo demais!"</p>
+        <div class="review-author">
+          <div class="review-avatar">R</div>
+          <div>
+            <div class="review-name">Ricardo Alves</div>
+            <div class="review-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Curitiba, PR
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+        </div>
+        <p class="review-text">"Loja linda, super organizada e com uma variedade enorme de modelos. O preço cabe no bolso e a qualidade é ótima."</p>
+        <div class="review-author">
+          <div class="review-avatar">F</div>
+          <div>
+            <div class="review-name">Fernanda Lima</div>
+            <div class="review-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Atuba, Pinhais
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+        </div>
+        <p class="review-text">"Resolvi um problema com a haste do meu óculos na hora, sem custo. Atendimento rápido, educado e muito competente."</p>
+        <div class="review-author">
+          <div class="review-avatar">J</div>
+          <div>
+            <div class="review-name">João Pedro Santos</div>
+            <div class="review-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Pinhais, PR
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7L6 21l1.6-7L2.2 9.2l7.1-.6z"/></svg>
+        </div>
+        <p class="review-text">"Adaptei minhas lentes de contato com a equipe da KI Ótica e nunca tive um acompanhamento tão cuidadoso."</p>
+        <div class="review-author">
+          <div class="review-avatar">C</div>
+          <div>
+            <div class="review-name">Camila Ribeiro</div>
+            <div class="review-meta">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              Curitiba, PR
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     LOCALIZAÇÃO
+     ============================================ -->
+<section class="location section-pad" id="localizacao">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow" style="justify-content:center;">Onde estamos</p>
+      <h2 class="section-title">Venha nos <em>visitar</em></h2>
+      <p class="section-sub">Estamos te esperando para uma experiência completa de cuidado visual.</p>
+    </div>
+
+    <div class="location-grid">
+      <div class="location-info reveal">
+        <p class="eyebrow">📍 Nossa loja</p>
+        <h3>KI ÓTICA<br>Pinhais — PR</h3>
+
+        <div class="location-detail">
+          <div class="location-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          </div>
+          <div>
+            <h4>Endereço</h4>
+            <p>Av. Jacob Macanhan, 3199<br>Atuba, Pinhais - PR</p>
+          </div>
+        </div>
+
+        <div class="location-detail">
+          <div class="location-detail-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div>
+            <h4>Horário de atendimento</h4>
+            <p>Segunda a sexta: 09:00 às 18:30<br>Sábado: 09:00 às 13:00</p>
+          </div>
+        </div>
+
+        <a href="https://www.google.com/maps/search/?api=1&query=Av.+Jacob+Macanhan,+3199+-+Atuba,+Pinhais+-+PR" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+          Como chegar
+        </a>
+      </div>
+
+      <div class="location-map-wrap reveal reveal-delay-1">
+        <iframe
+          src="https://www.google.com/maps?q=Av.+Jacob+Macanhan,+3199+-+Atuba,+Pinhais+-+PR&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Mapa de localização da KI ÓTICA - Av. Jacob Macanhan, 3199, Atuba, Pinhais - PR">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     INSTAGRAM
+     ============================================ -->
+<section class="instagram section-pad">
+  <div class="container">
+    <div class="insta-head reveal">
+      <div class="insta-head-text">
+        <p class="eyebrow">Redes sociais</p>
+        <h2>Siga nosso <em>Instagram</em></h2>
+      </div>
+      <a href="https://www.instagram.com/ki_otica" target="_blank" rel="noopener" class="btn btn-outline-blue">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+        @ki_otica
+      </a>
+    </div>
+
+    <div class="insta-grid">
+      <a href="https://www.instagram.com/ki_otica" target="_blank" rel="noopener" class="insta-card">
+        <img src="https://images.unsplash.com/photo-1577803645773-f96470509666?q=80&w=600&auto=format&fit=crop" alt="Post Instagram KI ÓTICA - atendimento">
+        <div class="insta-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/ki_otica" target="_blank" rel="noopener" class="insta-card">
+        <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?q=80&w=600&auto=format&fit=crop" alt="Post Instagram KI ÓTICA - novidades">
+        <div class="insta-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/ki_otica" target="_blank" rel="noopener" class="insta-card">
+        <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?q=80&w=600&auto=format&fit=crop" alt="Post Instagram KI ÓTICA - óculos de sol">
+        <div class="insta-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+        </div>
+      </a>
+      <a href="https://www.instagram.com/ki_otica" target="_blank" rel="noopener" class="insta-card">
+        <img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=600&auto=format&fit=crop" alt="Post Instagram KI ÓTICA - cliente feliz">
+        <div class="insta-overlay">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CTA FINAL
+     ============================================ -->
+<section class="cta-final section-pad">
+  <div class="container">
+    <div class="cta-final-content reveal">
+      <p class="eyebrow">Vamos começar</p>
+      <h2>Sua nova forma de <em>enxergar</em><br>começa aqui</h2>
+      <p>Agende seu atendimento e descubra por que a KI ÓTICA é referência em cuidado visual em Pinhais.</p>
+      <div class="cta-final-actions">
+        <a href="https://wa.me/5541999999999?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20um%20atendimento%20na%20KI%20%C3%93TICA." target="_blank" rel="noopener" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.07-1.33A9.93 9.93 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.43-4.39-1.18l-.31-.18-3.2.84.85-3.12-.2-.32A7.93 7.93 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.36-5.96c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.4-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+          Falar no WhatsApp
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Av.+Jacob+Macanhan,+3199+-+Atuba,+Pinhais+-+PR" target="_blank" rel="noopener" class="btn btn-ghost">
+          Ver no mapa
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#topo" class="logo">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="6.5" cy="12" rx="4.5" ry="4" stroke="#003B73" stroke-width="2"/>
+              <ellipse cx="17.5" cy="12" rx="4.5" ry="4" stroke="#003B73" stroke-width="2"/>
+              <path d="M11 12h2" stroke="#003B73" stroke-width="2" stroke-linecap="round"/>
+              <path d="M2 12c0-1 .5-2 2-2" stroke="#003B73" stroke-width="2" stroke-linecap="round"/>
+              <path d="M22 12c0-1-.5-2-2-2" stroke="#003B73" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          KI ÓTICA
+        </a>
+        <p>Cuidando da sua visão com qualidade, tecnologia e atendimento humanizado em Pinhais - PR.</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/ki_otica" target="_blank" rel="noopener" class="footer-social" aria-label="Instagram da KI ÓTICA">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+          </a>
+          <a href="https://wa.me/5541999999999" target="_blank" rel="noopener" class="footer-social" aria-label="WhatsApp da KI ÓTICA">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.07-1.33A9.93 9.93 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.43-4.39-1.18l-.31-.18-3.2.84.85-3.12-.2-.32A7.93 7.93 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.36-5.96c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.4-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+          </a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Av.+Jacob+Macanhan,+3199+-+Atuba,+Pinhais+-+PR" target="_blank" rel="noopener" class="footer-social" aria-label="Localização da KI ÓTICA no Google Maps">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#galeria">Galeria</a></li>
+          <li><a href="#avaliacoes">Avaliações</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+          <span>Av. Jacob Macanhan, 3199<br>Atuba, Pinhais - PR</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.07-1.33A9.93 9.93 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.43-4.39-1.18l-.31-.18-3.2.84.85-3.12-.2-.32A7.93 7.93 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.36-5.96c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.4-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+          <span>WhatsApp para agendamentos</span>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><path d="M17.5 6.5h.01"/></svg>
+          <span>@ki_otica</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Horário de funcionamento</h4>
+        <div class="footer-hours-row">
+          <span>Segunda a sexta</span>
+          <span>09:00 — 18:30</span>
+        </div>
+        <div class="footer-hours-row">
+          <span>Sábado</span>
+          <span>09:00 — 13:00</span>
+        </div>
+        <div class="footer-hours-row">
+          <span>Domingo</span>
+          <span>Fechado</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> KI ÓTICA. Todos os direitos reservados.</span>
+      <span>Cuidando da sua visão com qualidade.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================
+     WHATSAPP FLUTUANTE
+     ============================================ -->
+<div class="whatsapp-float">
+  <span class="whatsapp-tooltip">Fale conosco no WhatsApp</span>
+  <a href="https://wa.me/5541999999999?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20KI%20%C3%93TICA." target="_blank" rel="noopener" class="whatsapp-btn" aria-label="Conversar no WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.36 5.07L2 22l5.07-1.33A9.93 9.93 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.6 0-3.1-.43-4.39-1.18l-.31-.18-3.2.84.85-3.12-.2-.32A7.93 7.93 0 014 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.36-5.96c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.93-1.19-.71-.63-1.19-1.42-1.33-1.66-.14-.24-.01-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.4-.14-.01-.3-.01-.46-.01-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.64.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.47-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg>
+  </a>
+</div>
+
+<!-- ============================================
+     JAVASCRIPT
+     ============================================ -->
+<script>
+(function () {
+  'use strict';
+
+  /* -------------------------------------------
+     Ano dinâmico no rodapé
+  ------------------------------------------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* -------------------------------------------
+     Navbar: efeito de scroll + menu mobile
+  ------------------------------------------- */
+  var navbar = document.getElementById('navbar');
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+
+  function handleNavScroll() {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  }
+  handleNavScroll();
+  window.addEventListener('scroll', handleNavScroll, { passive: true });
+
+  navToggle.addEventListener('click', function () {
+    navToggle.classList.toggle('active');
+    navLinks.classList.toggle('active');
+    document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+  });
+
+  document.querySelectorAll('.nav-link-item').forEach(function (link) {
+    link.addEventListener('click', function () {
+      navToggle.classList.remove('active');
+      navLinks.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* -------------------------------------------
+     Partículas leves no Hero
+  ------------------------------------------- */
+  var particlesContainer = document.getElementById('particles');
+  var PARTICLE_COUNT = window.innerWidth < 768 ? 14 : 28;
+
+  for (var i = 0; i < PARTICLE_COUNT; i++) {
+    var p = document.createElement('span');
+    p.className = 'particle';
+
+    var size = Math.random() * 5 + 2;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.bottom = (Math.random() * 30 - 10) + '%';
+
+    var duration = Math.random() * 14 + 12;
+    p.style.animationDuration = duration + 's';
+    p.style.animationDelay = (Math.random() * duration) + 's';
+    p.style.setProperty('--drift', (Math.random() * 120 - 60) + 'px');
+
+    particlesContainer.appendChild(p);
+  }
+
+  /* -------------------------------------------
+     Parallax suave no Hero (background)
+  ------------------------------------------- */
+  var heroBg = document.getElementById('heroBg');
+  var hero = document.querySelector('.hero');
+  var heroVisual = document.querySelector('.hero-visual');
+  var ticking = false;
+
+  function applyParallax() {
+    var scrollY = window.scrollY;
+    var heroHeight = hero.offsetHeight;
+
+    if (scrollY < heroHeight) {
+      var bgImg = heroBg.querySelector('img');
+      bgImg.style.transform = 'scale(1.08) translateY(' + (scrollY * 0.18) + 'px)';
+
+      if (heroVisual && window.innerWidth > 1020) {
+        heroVisual.style.transform = 'translateY(' + (scrollY * -0.08) + 'px)';
+      }
+    }
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      window.requestAnimationFrame(applyParallax);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  /* -------------------------------------------
+     Scroll Reveal (IntersectionObserver)
+  ------------------------------------------- */
+  var revealElements = document.querySelectorAll(
+    '.reveal, .feature-card, .service-card, .gallery-item, .insta-card'
+  );
+
+  var revealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.15,
+    rootMargin: '0px 0px -60px 0px'
+  });
+
+  revealElements.forEach(function (el) {
+    revealObserver.observe(el);
+  });
+
+  /* -------------------------------------------
+     Contadores animados (estatísticas hero)
+  ------------------------------------------- */
+  var counters = document.querySelectorAll('.counter');
+
+  function animateCounter(el) {
+    var target = parseInt(el.getAttribute('data-target'), 10);
+    var duration = 1800;
+    var startTime = null;
+
+    function step(timestamp) {
+      if (!startTime) startTime = timestamp;
+      var progress = Math.min((timestamp - startTime) / duration, 1);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var value = Math.floor(eased * target);
+      el.textContent = value.toLocaleString('pt-BR');
+
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      } else {
+        el.textContent = target.toLocaleString('pt-BR');
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  var counterObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  counters.forEach(function (counter) {
+    counterObserver.observe(counter);
+  });
+
+  /* -------------------------------------------
+     Brilho da lente no SVG do Hero
+  ------------------------------------------- */
+  var style = document.createElement('style');
+  style.textContent =
+    '.lens-shine { animation: shineMove 3.5s ease-in-out infinite; transform-origin: center; }' +
+    '@keyframes shineMove { 0%,100% { opacity: 0.85; } 50% { opacity: 0.25; } }';
+  document.head.appendChild(style);
+
+})();
+</script>
+
+</body>
+</html>
